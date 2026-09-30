@@ -455,7 +455,10 @@
     <!-- ============================================================
          PRICE ERRORS
          ============================================================ -->
-    <a href="https://whop.com/bandarsbounties?a=habibitakes" target="_blank" rel="noopener noreferrer" class="price-errors-card fade-in d1" aria-label="Price Errors — Live deals and steals" data-track="link-price-errors">
+    <!-- Price Errors temporarily OFF — auto-restores 2026-10-01 ~1:12 PM PDT (24h window).
+         To restore permanently: delete the "Price Errors auto-restore gate" script block
+         below and remove style="display:none" from this <a>. -->
+    <a href="https://whop.com/bandarsbounties?a=habibitakes" target="_blank" rel="noopener noreferrer" class="price-errors-card fade-in d1" id="price-errors-card" aria-label="Price Errors — Live deals and steals" data-track="link-price-errors" style="display:none">
       <div class="pe-barber-bg" aria-hidden="true"></div>
       <div class="pe-content">
         <div class="pe-left">
@@ -574,6 +577,19 @@
   <script>
     /* ── Footer year ─────────────────────────────────────────────── */
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ── Price Errors auto-restore gate ──────────────────────────────
+       The Price Errors card is hidden (inline display:none) and turns
+       itself back on at SHOW_AT. Temporary — remove this block and the
+       inline style on #price-errors-card to restore it permanently. */
+    (function () {
+      var card = document.getElementById('price-errors-card');
+      if (!card) return;
+      var SHOW_AT = 1790885570000; // 2026-10-01 ~1:12 PM PDT (24h from removal)
+      function reveal() { card.style.display = ''; }
+      if (Date.now() >= SHOW_AT) reveal();
+      else setTimeout(reveal, SHOW_AT - Date.now());
+    })();
 
     /* ── Fade-in on scroll / load ────────────────────────────────── */
     const io = new IntersectionObserver(
