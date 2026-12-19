@@ -109,11 +109,15 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .nav-switcher { display: flex; gap: 8px; }
+    .nav-switcher { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
     .switcher-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
       font-size: 12px;
       font-weight: 500;
-      padding: 6px 13px;
+      padding: 0 12px 0 6px;
       border-radius: 999px;
       border: 0.5px solid var(--border-subtle);
       color: var(--muted);
@@ -127,6 +131,15 @@
       border-color: #5b9bd5;
       box-shadow: 0 0 12px rgba(91, 155, 213, 0.25);
     }
+    .switcher-icon {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .switcher-icon-logo { border-radius: 4px; }
 
     /* ── Layout shell ──────────────────────────────────────────── */
     .wrap {
@@ -433,8 +446,9 @@
   <nav id="navbar">
     <div class="nav-inner">
       <div class="nav-switcher">
-        <a href="https://bryanhabibi.com" class="switcher-btn" aria-label="Go to Bryan Habibi site" data-track="nav-to-bryan">Bryan Habibi</a>
-        <a href="https://habibitakes.com" class="switcher-btn active" aria-label="HabibiTakes — current site" aria-current="page">HabibiTakes</a>
+        <a href="https://bryanhabibi.com" class="switcher-btn" aria-label="Go to Bryan Habibi site" data-track="nav-to-bryan"><img class="switcher-icon" src="assets/bryan-habibi-headshot.webp" alt="" width="20" height="20" />Bryan Habibi</a>
+        <a href="https://habibitakes.com" class="switcher-btn active" aria-label="HabibiTakes — current site" aria-current="page"><img class="switcher-icon switcher-icon-logo" src="assets/habibitakes-mark.webp" alt="" width="20" height="20" />HabibiTakes</a>
+        <a href="https://ilockedout.com" class="switcher-btn" target="_blank" rel="noopener" aria-label="Go to ilockedout site"><img class="switcher-icon switcher-icon-logo" src="assets/ilockedout-mascot.svg" alt="" width="20" height="20" />ilockedout</a>
       </div>
     </div>
   </nav>
@@ -606,7 +620,7 @@
     document.querySelectorAll('.switcher-btn').forEach(btn => {
       btn.addEventListener('click', e => {
         const href = btn.getAttribute('href');
-        if (!href || href === '#' || btn.classList.contains('active')) return;
+        if (!href || href === '#' || btn.classList.contains('active') || btn.target === '_blank') return;
         e.preventDefault();
         document.body.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
         document.body.style.opacity = '0';
