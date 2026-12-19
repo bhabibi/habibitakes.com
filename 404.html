@@ -12,8 +12,20 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png" href="assets/HT_THUMB.png" />
   <link rel="canonical" href="https://habibitakes.com/404" />
+  <script>
+    try {
+      if (localStorage.getItem('habibitakes-announce-dismissed') === '1') {
+        document.documentElement.classList.add('announce-dismissed');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body class="ht-page">
+
+  <aside class="announce" id="announce" aria-label="Announcement">
+    <a class="announce-link" href="https://ilockedout.com">🔒 Locked out of your Apple Account with no explanation? Join the response <span class="announce-arrow">→</span> ilockedout.com</a>
+    <button type="button" class="announce-dismiss" aria-label="Dismiss announcement">×</button>
+  </aside>
 
   <!-- NAVIGATION -->
   <nav id="navbar">
@@ -62,6 +74,15 @@
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       document.getElementById('themeToggle').setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     });
+    (function () {
+      var banner = document.getElementById('announce');
+      var dismiss = banner && banner.querySelector('.announce-dismiss');
+      if (!dismiss) return;
+      dismiss.addEventListener('click', function () {
+        document.documentElement.classList.add('announce-dismissed');
+        try { localStorage.setItem('habibitakes-announce-dismissed', '1'); } catch (e) {}
+      });
+    })();
   </script>
 
 </body>

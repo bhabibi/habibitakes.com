@@ -30,6 +30,13 @@
     window.SITE_COLOR = 0x3a8fd1;
   </script>
   <script defer src="analytics.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem('habibitakes-announce-dismissed') === '1') {
+        document.documentElement.classList.add('announce-dismissed');
+      }
+    } catch (e) {}
+  </script>
 
   <style>
     /* ============================================================
@@ -89,6 +96,48 @@
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
+
+    /* ── Announcement banner ───────────────────────────────────── */
+    html.announce-dismissed .announce { display: none; }
+    .announce {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 40px 8px 16px;
+      background: var(--card);
+      border-bottom: 0.5px solid var(--border);
+      position: relative;
+      text-align: center;
+    }
+    .announce-link {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .announce-arrow { color: #FF8A5C; }
+    .announce-dismiss {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .announce-link:focus-visible,
+    .announce-dismiss:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #contact,
+    #main-content { scroll-margin-top: 68px; }
 
     /* ── Navigation ────────────────────────────────────────────── */
     #navbar {
@@ -440,6 +489,11 @@
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <aside class="announce" id="announce" aria-label="Announcement">
+    <a class="announce-link" href="https://ilockedout.com">🔒 Locked out of your Apple Account with no explanation? Join the response <span class="announce-arrow">→</span> ilockedout.com</a>
+    <button type="button" class="announce-dismiss" aria-label="Dismiss announcement">×</button>
+  </aside>
+
   <!-- ============================================================
        NAVIGATION
        ============================================================ -->
@@ -681,6 +735,17 @@
         btn.disabled        = false;
       }
     });
+
+    /* ── Dismiss announcement banner ─────────────────────────────── */
+    (function () {
+      var banner = document.getElementById('announce');
+      var dismiss = banner && banner.querySelector('.announce-dismiss');
+      if (!dismiss) return;
+      dismiss.addEventListener('click', function () {
+        document.documentElement.classList.add('announce-dismissed');
+        try { localStorage.setItem('habibitakes-announce-dismissed', '1'); } catch (e) {}
+      });
+    })();
   </script>
 
 </body>

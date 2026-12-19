@@ -147,8 +147,50 @@ body.ht-page.dark .form-row textarea { background-color: #0d1b2a !important; bor
 body.ht-page .submit-btn       { background: #3a8fd1 !important; }
 body.ht-page .submit-btn:hover { background: #2a7abf !important; box-shadow: 0 6px 22px rgba(58,143,209,0.35) !important; }
 
+/* ── Announcement banner ─────────────────────── */
+html.announce-dismissed .announce { display: none; }
+.announce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 40px 8px 16px;
+  background: #0d1b2a;
+  border-bottom: 1px solid rgba(58,143,209,0.15);
+  position: relative;
+  text-align: center;
+}
+.announce-link {
+  color: #5aaee8;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.announce-arrow { color: #FF8A5C; }
+.announce-dismiss {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #e8f1f8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.announce-link:focus-visible,
+.announce-dismiss:focus-visible {
+  outline: 2px solid #5aaee8;
+  outline-offset: 2px;
+}
+
 /* ── Nav bar — always show background, single unified bar ── */
 body.ht-page #navbar {
+  position: sticky;
+  top: 0;
   background: rgba(240,246,252,0.92) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
